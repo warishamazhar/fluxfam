@@ -22,8 +22,8 @@ export const backendConfig = {
 
   // base: "http://localhost:9693/api",
   // origin: "http://localhost:9693/",
-  base: "https://api.fluxfam.io/api",
-  origin: "https://api.fluxfam.io/",
+  base: "https://api.fluxfam.com/api",
+  origin: "https://api.fluxfam.com/",
   // base: "https://api.rbncropscience.in/api",
   // origin: "https://api.rbncropscience.in",
   // base: "https://cnfp6kct-8899.inc1.devtunnels.ms/api",
