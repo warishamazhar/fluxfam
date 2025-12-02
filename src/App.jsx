@@ -9,7 +9,11 @@ const App = () => {
   const theme = useSelector((state)=> state?.toggleThemeSlice?.theme);
 
   return (
+    
     <div className={`${theme}`}>
+      
+
+
       {isLoading && <PageLoader />}
       <ToastContainer />
       <RouterPage />  

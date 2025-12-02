@@ -1,7 +1,8 @@
 // src/components/Header.jsx
 import React from "react";
 // import appLogo from "../../assets/appLogo.png"
-import appLogo from "../../assets/1.png"
+import appLogo from "../../assets/fluxfam-logo.png";
+
 
 import { useNavigate } from "react-router-dom";
 import { LandingRouters } from "../../constants/routes";

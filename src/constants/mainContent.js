@@ -2,7 +2,7 @@ import axios from "axios";
 import store, { persistor } from "../redux/store";
 import { logoutUser } from "../redux/slices/authSlice";
 // import appLogo from "../assets/appLogo.png";
-import appLogo from "../assets/1.png";
+import appLogo from "../assets/fluxfam-logo.png";
 import appFavicon from "../assets/2.png";
 // import appFavicon from "../assets/appFavicon.png";
 

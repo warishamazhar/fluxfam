@@ -3,6 +3,19 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+    /* --- FluxFam brand tokens (added) --- */
+  --brand-gold: #E4C46A;        /* primary brand gold */
+  --brand-gold-dark: #C9A852;   /* darker gold for hover */
+  --brand-blue: #1F6BD2;        /* brand blue accent */
+  --brand-navy: #0B1224;        /* deep navy background */
+  --brand-text-on-gold: #0B1224;/* text color when on gold buttons */
+
+  /* Loader tokens */
+  --loader-color: var(--brand-gold);
+  --loader-overlay: rgba(11,18,36,0.55);
+  --loader-size: 56px;
+  --loader-z: 9999;
+
   /* New Color Palette - CSS Variables */
   --delft-blue: #1e293b;        /* Dark blue-gray for main elements */
   --chamoisee: #60a5fa;         /* Bright blue accent */
@@ -58,9 +71,9 @@
 --orb-secondary: var(--delft-blue-2);
 
 /* Buttons */
---btn-primary-bg: linear-gradient(135deg, var(--chamoisee) 0%, var(--ecru) 100%);
---btn-primary-text: var(--space-cadet);
---btn-primary-hover: linear-gradient(135deg, var(--ecru) 0%, var(--chamoisee) 100%);
+--btn-primary-bg: linear-gradient(135deg, var(--brand-gold) 0%, var(--brand-gold-dark) 100%);
+--btn-primary-text: var(--brand-text-on-gold);
+--btn-primary-hover: linear-gradient(135deg, var(--brand-gold-dark) 0%, var(--brand-gold) 100%);
 --btn-secondary-bg: hsla(var(--space-cadet-hsl), 0.6);
 --btn-secondary-text: var(--ecru);
 --btn-secondary-border: hsla(var(--chamoisee-hsl), 0.4);
@@ -347,3 +360,151 @@ body {
   background: hsla(0, 84%, 60%, 0.1);
   border: 1px solid hsla(0, 84%, 60%, 0.3);
 }
+/* ---------- Page loader (FluxFam) ---------- */
+.PageLoader {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--loader-z);
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: var(--loader-overlay);
+  inset: 0;
+}
+
+.whirly-loader {
+  width: var(--loader-size);
+  height: var(--loader-size);
+  display: inline-block;
+  position: relative;
+  border-radius: 50%;
+  background: transparent;
+  transform-origin: 50% 50%;
+  animation: whirly-rotate 1.25s linear infinite;
+}
+
+.whirly-loader::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 80% 10%, var(--loader-color) 6%, transparent 7%),
+    radial-gradient(circle at 90% 30%, var(--loader-color) 5%, transparent 6%),
+    radial-gradient(circle at 95% 50%, var(--loader-color) 4%, transparent 5%),
+    radial-gradient(circle at 90% 70%, var(--loader-color) 4%, transparent 5%),
+    radial-gradient(circle at 80% 90%, var(--loader-color) 5%, transparent 6%),
+    radial-gradient(circle at 50% 95%, var(--loader-color) 6%, transparent 7%),
+    radial-gradient(circle at 20% 90%, var(--loader-color) 5%, transparent 6%),
+    radial-gradient(circle at 10% 70%, var(--loader-color) 5%, transparent 6%),
+    radial-gradient(circle at 5% 50%, var(--loader-color) 4%, transparent 5%),
+    radial-gradient(circle at 10% 30%, var(--loader-color) 4%, transparent 5%),
+    radial-gradient(circle at 20% 10%, var(--loader-color) 5%, transparent 6%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform-origin: 50% 50%;
+  animation: whirly-rotate 1.25s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes whirly-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whirly-loader,
+  .whirly-loader::before {
+    animation: none;
+  }
+}
+/* DEBUG - temporary - shows if index.css is loaded */
+.__debug_index_css_loaded {
+  position: fixed !important;
+  left: 12px !important;
+  top: 12px !important;
+  background: #e85c4b !important;
+  color: white !important;
+  padding: 6px 8px !important;
+  border-radius: 6px !important;
+  z-index: 99999999 !important;
+}
+/* Force FluxFam brand button */
+.btn-brand {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600 !important;
+  border-radius: 0.5rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  transition: all 0.25s ease !important;
+}
+
+.btn-brand:hover {
+  background: var(--btn-primary-hover) !important;
+  transform: translateY(-2px) !important;
+}
+/* Hero FLUXFAM Big Gradient */
+.fluxfam-hero-gradient {
+  background: linear-gradient(90deg, #E4C46A 0%, #1F6BD2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* ---------- FLUXFAM hero gradient + optional glow ---------- */
+.fluxfam-hero-gradient {
+  /* gold -> light gold -> deep blue */
+  background: linear-gradient(90deg,
+    #E4C46A 0%,
+    #F1D99A 30%,
+    #1F6BD2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* small kerning & weight */
+  letter-spacing: -0.02em;
+  /* subtle metallic sheen using text-shadow layers */
+  text-shadow:
+    0 1px 0 rgba(0,0,0,0.35),
+    0 8px 30px rgba(31,107,210,0.07); /* soft blue glow under text */
+}
+
+/* optional: brighter glow variant if you want a stronger glow */
+.fluxfam-hero-gradient--glow {
+  text-shadow:
+    0 1px 0 rgba(0,0,0,0.35),
+    0 10px 30px rgba(228,196,106,0.06),
+    0 18px 60px rgba(31,107,210,0.12);
+}
+
+/* optional: tiny animated sheen (unobtrusive) */
+@keyframes flux-shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.fluxfam-hero-gradient.shiny {
+  background-size: 200% 100%;
+  animation: flux-shine 4s linear infinite;
+}
+/* Hero FLUXFAM Big Gradient (stronger, with important to beat Tailwind) */
+.fluxfam-hero-gradient {
+  background: linear-gradient(90deg, #E4C46A 0%, #F1D99A 30%, #1F6BD2 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  letter-spacing: -0.02em;
+  text-shadow:
+    0 1px 0 rgba(0,0,0,0.35),
+    0 8px 30px rgba(31,107,210,0.07);
+}
+
+
+

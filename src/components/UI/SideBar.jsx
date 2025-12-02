@@ -5,6 +5,7 @@ import { IoMdTv } from "react-icons/io";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AuthenticatedUserRouters } from "../../constants/routes";
+import { MainContent } from "../../constants/mainContent";
 import {
   MdChevronLeft,
   MdKeyboardArrowRight,
@@ -234,7 +235,7 @@ const SideBar = () => {
       {/* Logo Section - fixed at the top */}
       <div className="flex gap-3 items-center lg:my-2 mb-2 mt-4 justify-center relative after:h-[1px] after:w-full after:bg-black after:absolute after:bottom-0 after:left-0">
         <img
-          src="https://yumekoai.world/assets/yumeko-logo-white-Cfdj20CD.png"
+         src={MainContent.appLogo}
           alt="Logo"
           className={`rounded ${
             sideToggle ? "w-14 mb-2" : "scale-[0.8]"

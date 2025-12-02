@@ -320,7 +320,7 @@ const LoginPage = () => {
               </div>
               <div>
                 <h1 className="text-4xl font-bold bg-gradient-to-r from-white to-cyan-200 bg-clip-text text-transparent">
-                  FLUXFAM
+                  FLUXFAX
                 </h1>
                 <p className="text-cyan-400 text-sm font-light">AI Wealth Platform</p>
               </div>

@@ -195,13 +195,14 @@ const Hero = () => {
             {/* Main Title - Blue Gradient */}
             <motion.div className="space-y-6" variants={itemVariants}>
               <h1 className="text-6xl lg:text-8xl xl:text-9xl font-black leading-none">
-                <motion.span 
-                  className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-600"
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  FLUXFAM
-                </motion.span>
+<motion.span
+  className="block fluxfam-hero-gradient text-transparent bg-clip-text"
+  whileHover={{ scale: 1.02 }}
+  transition={{ duration: 0.3 }}
+>
+  FLUXFAM
+</motion.span>
+
                 <motion.span 
                   className="block text-white text-4xl lg:text-6xl mt-4 tracking-widest"
                   initial={{ opacity: 0, y: 20 }}

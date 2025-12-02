@@ -174,13 +174,14 @@ const Header = ({ toggle }) => {
             >
               {theme === "light" ? <IoMoon size={24} /> : <IoSunny size={24} />}
             </button>
-            <button
-              onClick={handleWalletConnect}
-              className="border border-[var(--border-color)] cursor-pointer bg-[var(--btn-bg)] text-[var(--btn-text)] hover:bg-[var(--btn-hover-bg)] hover:text-[var(--btn-hover-text)] py-2 px-4 rounded-3xl flex items-center space-x-2 transition-colors duration-200"
-            >
-              <FaGoogleWallet />
-              <span className="whitespace-nowrap">Connect Wallet</span>
-            </button>
+           <button
+  onClick={handleWalletConnect}
+  className="btn-brand rounded-3xl"
+>
+  <FaGoogleWallet />
+  <span className="whitespace-nowrap">Connect Wallet</span>
+</button>
+
           </div>
         </div>
       </div>
@@ -254,12 +255,13 @@ const Header = ({ toggle }) => {
             </div>
           ))}
           <button
-            onClick={handleWalletConnect}
-            className="border border-[var(--border-color)] cursor-pointer bg-[var(--btn-bg)] text-[var(--btn-text)] hover:bg-[var(--btn-hover-bg)] hover:text-[var(--btn-hover-text)] py-2 px-4 rounded-3xl flex items-center space-x-2 transition-colors duration-200"
-          >
-            <FaGoogleWallet />
-            <span className="whitespace-nowrap">Connect Wallet</span>
-          </button>
+  onClick={handleWalletConnect}
+  className="btn-brand rounded-3xl w-full mt-4"
+>
+  <FaGoogleWallet />
+  <span className="whitespace-nowrap">Connect Wallet</span>
+</button>
+
         </div>
     </div>
   );
